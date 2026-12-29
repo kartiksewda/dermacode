@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dermacode – By Dr. Parth | 24/7 WhatsApp AI Automation Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.tailwind) window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            travertine: '#F2EDE4',
+            sand: '#E5DDD0',
+            ink: '#1B1E1C',
+            muted: '#5D635F',
+            bronze: '#9A7B56',
+            bronzeDark: '#7C6040',
+            emeraldClinical: '#1F6E58',
+            whatsapp: '#128C7E',
+            whatsappDark: '#075E54',
+            whatsappBg: '#EFEAE2',
+            whatsappOut: '#D9FDD3',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF8F5; color: #1B1E1C; font-family: 'Inter', system-ui, sans-serif; }
+    .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .wa-pattern {
+      background-color: #EFEAE2;
+      background-image: radial-gradient(rgba(7, 94, 84, 0.065) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot { animation: pulseDot 1.2s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    :focus-visible { outline: 2px solid #1F6E58; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, .typing-dot { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bronze/20 selection:text-ink min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Minimal Top Control Bar -->
+  <header class="sticky top-0 z-30 bg-ivory/95 backdrop-blur border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-ink text-ivory flex items-center justify-center font-editorial text-lg font-semibold overflow-hidden border border-sand shrink-0">
+          <span id="brandLogoInitials">DC</span>
+          <img id="brandLogoImg" alt="Dermacode logo" class="hidden w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0 leading-tight">
+          <h1 class="font-editorial text-xl font-semibold text-ink truncate">Dermacode — WhatsApp AI Automation</h1>
+          <p class="text-[11px] text-muted truncate">Dr. Parth Thakkar (MD) • Vesu, Surat • 24/7 Slot Booking</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="autoRunBtn" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emeraldClinical text-white text-xs font-medium hover:bg-emeraldClinical/90 transition shadow-sm whitespace-nowrap">
+          <span id="autoRunIconSlot" class="inline-flex items-center"><i data-lucide="play" class="w-3.5 h-3.5"></i></span>
+          <span id="autoRunBtnLabel">Auto-Run Bot</span>
+        </button>
+        <button type="button" id="openSetupBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-sand text-xs font-medium text-ink hover:bg-travertine transition whitespace-nowrap">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-bronzeDark"></i>
+          <span class="hidden sm:inline">Setup</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Auto-Run Progress Strip -->
+    <div id="autoRunBanner" class="hidden bg-ink text-ivory text-xs px-4 py-2">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="autoRunStepText" class="truncate font-medium">Running live WhatsApp booking simulation…</span>
+        </div>
+        <button type="button" id="stopAutoRunBtn" class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-white font-medium shrink-0">Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Focused Split Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Realistic WhatsApp Mobile Phone Simulator -->
+      <section aria-label="WhatsApp AI Simulator" class="lg:col-span-5 space-y-3">
+        <div class="rounded-[28px] border-[6px] border-ink bg-white shadow-xl overflow-hidden flex flex-col h-[min(650px,calc(100svh-8.5rem))] min-h-[460px] sm:h-[650px]">
+          <!-- WhatsApp Header -->
+          <div class="bg-whatsappDark text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center font-editorial font-semibold text-base shrink-0 overflow-hidden">
+                <span id="waLogoInitials">DC</span>
+                <img id="waLogoImg" alt="Dermacode avatar" class="hidden w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate flex items-center gap-1">
+                  Dermacode – By Dr. Parth
+                  <span class="inline-block w-3.5 h-3.5 rounded-full bg-emerald-400 text-ink text-[9px] font-bold text-center leading-[14px]" title="Verified Business">✓</span>
+                </div>
+                <div id="waBotStatus" class="text-[11px] text-emerald-100">AI Concierge • Online 24/7</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" id="resetChatBtn" aria-label="Reset chat" title="Reset chat" class="w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-white/10 text-white">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+              <a id="waDirectHeaderLink" href="https://wa.me/917838994961" target="_blank" rel="noopener noreferrer" aria-label="Open real WhatsApp" title="Open real WhatsApp" class="w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-white/10 text-white">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Chat Thread -->
+          <div id="waChatMessages" role="log" aria-live="polite" aria-relevant="additions" aria-label="WhatsApp automation chat" class="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-2.5 wa-pattern text-sm">
+            <!-- Messages appended dynamically -->
+          </div>
+
+          <!-- Quick Reply Bar -->
+          <div id="waQuickReplies" class="px-3 py-2 bg-ivory border-t border-sand flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <!-- Quick chips injected dynamically -->
+          </div>
+
+          <!-- Input Bar -->
+          <form id="waInputForm" class="p-2.5 bg-travertine border-t border-sand flex items-center gap-2 shrink-0">
+            <label for="waTextInput" class="sr-only">Message Dermacode AI</label>
+            <input id="waTextInput" type="text" autocomplete="off" placeholder="Type acne, profhilo, laser, timing, or book..." class="flex-1 px-3.5 py-2 rounded-full bg-white border border-sand text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-whatsapp/40" />
+            <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-full bg-whatsapp text-white flex items-center justify-center hover:bg-whatsappDark transition shrink-0">
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- One-Tap Scenario Launchers -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-muted font-medium">Quick Test Scenarios:</span>
+          <button type="button" data-scenario="acne" class="scenario-btn px-3 py-1.5 rounded-full bg-white border border-sand text-ink hover:bg-travertine transition">Acne (In-Clinic)</button>
+          <button type="button" data-scenario="profhilo" class="scenario-btn px-3 py-1.5 rounded-full bg-white border border-sand text-ink hover:bg-travertine transition">Profhilo (Video)</button>
+          <button type="button" data-scenario="laser" class="scenario-btn px-3 py-1.5 rounded-full bg-white border border-sand text-ink hover:bg-travertine transition">Laser (Sunday)</button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Live Automation Engine Inspector & Booked Slots -->
+      <section aria-label="Automation Pipeline Inspector" class="lg:col-span-7 space-y-5">
+
+        <!-- 4-Stage Pipeline Status -->
+        <div class="rounded-3xl bg-white border border-sand p-5 space-y-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-ink">Live Automation Engine</h2>
+              <p class="text-xs text-muted">Watches every WhatsApp message, qualifies intent, enforces real clinic hours, and prevents double-booking.</p>
+            </div>
+            <span id="livePhoneBadge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-travertine border border-sand text-ink">+91 78389 94961</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="pipelineStages">
+            <div data-stage="1" class="stage-card p-3 rounded-2xl border border-sand bg-ivory transition-all">
+              <div class="text-[10px] uppercase tracking-wider text-muted font-semibold">Stage 1</div>
+              <div class="text-xs font-semibold text-ink mt-0.5">Instant Capture</div>
+              <div class="text-[11px] text-muted mt-0.5">&lt; 2 sec reply 24/7</div>
+            </div>
+            <div data-stage="2" class="stage-card p-3 rounded-2xl border border-sand bg-ivory transition-all">
+              <div class="text-[10px] uppercase tracking-wider text-muted font-semibold">Stage 2</div>
+              <div class="text-xs font-semibold text-ink mt-0.5">AI Qualify</div>
+              <div class="text-[11px] text-muted mt-0.5">Treatment &amp; ₹500 mode</div>
+            </div>
+            <div data-stage="3" class="stage-card p-3 rounded-2xl border border-sand bg-ivory transition-all">
+              <div class="text-[10px] uppercase tracking-wider text-muted font-semibold">Stage 3</div>
+              <div class="text-xs font-semibold text-ink mt-0.5">Calendar Lock</div>
+              <div class="text-[11px] text-muted mt-0.5">Zero double-booking</div>
+            </div>
+            <div data-stage="4" class="stage-card p-3 rounded-2xl border border-sand bg-ivory transition-all">
+              <div class="text-[10px] uppercase tracking-wider text-muted font-semibold">Stage 4</div>
+              <div class="text-xs font-semibold text-ink mt-0.5">Auto-Reminders</div>
+              <div class="text-[11px] text-muted mt-0.5">24h, 2h &amp; Review ping</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Locked Appointments Ledger -->
+        <div class="rounded-3xl bg-white border border-sand overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 border-b border-sand flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-semibold text-ink">Locked Appointments</h2>
+              <span id="bookingCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emeraldClinical/10 text-emeraldClinical">0 active</span>
+              <span id="consultValueBadge" class="text-xs text-muted">• ₹0 pipeline</span>
+            </div>
+            <button type="button" id="clearAllBtn" class="text-xs font-medium text-muted hover:text-ink underline">Clear All</button>
+          </div>
+
+          <div id="bookingsEmpty" class="p-6 text-center text-xs text-muted">
+            No slots locked yet. Complete a booking in the WhatsApp phone on the left (or tap a Quick Test Scenario) to watch slots lock in real time.
+          </div>
+
+          <div id="bookingsListWrap" class="hidden overflow-x-auto">
+            <table class="w-full min-w-[560px] text-left text-xs">
+              <thead class="bg-travertine text-muted uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-2.5 font-medium">Ref &amp; Patient</th>
+                  <th class="px-4 py-2.5 font-medium">Treatment &amp; Mode</th>
+                  <th class="px-4 py-2.5 font-medium">Date &amp; Slot</th>
+                  <th class="px-4 py-2.5 font-medium">Status</th>
+                  <th class="px-4 py-2.5 font-medium text-right">Reminder</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTbody" class="divide-y divide-sand">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Behind-the-Scenes Webhook / Automation Feed -->
+        <div class="rounded-3xl bg-white border border-sand p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-ink">Automation Event Feed</h2>
+            <span id="eventCountLabel" class="text-xs text-muted">0 events</span>
+          </div>
+          <div id="eventLog" class="space-y-2 max-h-52 overflow-y-auto pr-1 text-xs">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Why Custom AI Flow vs Basic Auto-Reply -->
+        <div class="rounded-3xl bg-travertine border border-sand p-5 grid sm:grid-cols-2 gap-4 text-xs">
+          <div class="space-y-1">
+            <div class="font-semibold text-muted uppercase tracking-wider text-[11px]">Basic WhatsApp Auto-Reply</div>
+            <p class="text-muted leading-relaxed">Sends one generic away message after 9 PM; patient messages another clinic before reception replies next morning.</p>
+          </div>
+          <div class="space-y-1 sm:border-l sm:border-sand sm:pl-4">
+            <div class="font-semibold text-emeraldClinical uppercase tracking-wider text-[11px]">Dermacode 24/7 AI Slot Bot</div>
+            <p class="text-ink leading-relaxed">Answers ₹500 consult &amp; treatment queries, enforces Mon–Sat (10:30–3, 5:30–9) &amp; Sunday (11–5) hours, locks slots, and queues reminders automatically.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Clinic Setup Modal -->
+  <div id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupModalTitle" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory rounded-3xl border border-sand max-w-md w-full max-h-[90svh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="setupModalTitle" class="font-editorial text-2xl font-semibold text-ink">Clinic Setup</h3>
+          <p class="text-xs text-muted">Swap WhatsApp number or clinic logo live.</p>
+        </div>
+        <button type="button" id="closeSetupBtn" aria-label="Close setup" class="w-9 h-9 inline-flex items-center justify-center rounded-full hover:bg-travertine text-muted">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p id="setupError" role="alert" aria-atomic="true" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2 font-medium"></p>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="setupPhoneInput" class="block font-medium text-ink mb-1">Active WhatsApp Number (with 91 country code)</label>
+          <input id="setupPhoneInput" type="tel" inputmode="numeric" value="917838994961" class="w-full px-3 py-2 rounded-xl border border-sand bg-white text-sm" />
+        </div>
+        <div>
+          <label for="setupLogoFile" class="block font-medium text-ink mb-1">Upload Clinic Logo (PNG, JPG, WebP • max 2 MB)</label>
+          <input id="setupLogoFile" type="file" accept="image/png,image/jpeg,image/webp" class="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-travertine file:text-ink file:font-medium" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-sand">
+        <button type="button" id="resetSetupBtn" class="text-xs font-medium text-muted hover:text-ink underline">Reset Defaults</button>
+        <button type="button" id="saveSetupBtn" class="px-5 py-2 rounded-full bg-ink text-ivory text-xs font-medium hover:bg-ink/90">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="hidden fixed bottom-5 left-4 right-4 sm:left-5 sm:right-auto sm:max-w-sm z-50 px-4 py-3 rounded-2xl bg-ink text-ivory text-xs font-medium shadow-xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const MON_SAT_SLOTS = [
+      '10:30 AM', '11:15 AM', '12:00 PM', '12:45 PM', '01:30 PM', '02:15 PM',
+      '05:30 PM', '06:15 PM', '07:00 PM', '07:45 PM', '08:30 PM'
+    ];
+    const SUNDAY_SLOTS = [
+      '11:00 AM', '11:45 AM', '12:30 PM', '01:30 PM', '02:30 PM', '03:30 PM', '04:15 PM'
+    ];
+    const ALLOWED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
+    const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+
+    const state = {
+      clinicPhone: '917838994961',
+      nextSeq: 1001,
+      bookings: [],
+      events: [],
+      activeStage: 1,
+      autoRunning: false,
+      autoRunId: 0,
+      autoTimers: [],
+      botTimers: [],
+      lastModalTrigger: null,
+      bot: {
+        step: 'idle', // idle | awaiting_mode | awaiting_day | awaiting_slot | awaiting_name | awaiting_phone
+        draft: { treatment: '', mode: '', dateLabel: '', isoDate: '', slot: '', name: '', phone: '' }
+      }
+    };
+
+    // ==================== UTILITIES ====================
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function normalizeIndianMobile(raw) {
+      let digits = String(raw ?? '').replace(/\D/g, '');
+      if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+      else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+      return /^[6-9]\d{9}$/.test(digits) ? digits : null;
+    }
+
+    function formatPhoneDisplay(digits) {
+      const clean = String(digits ?? '').replace(/\D/g, '');
+      if (!clean) return '';
+      if (clean.length === 12 && clean.startsWith('91')) return `+91 ${clean.slice(2, 7)} ${clean.slice(7)}`;
+      return `+${clean}`;
+    }
+
+    function buildWaUrl(message) {
+      const clean = String(state.clinicPhone ?? '').replace(/\D/g, '');
+      if (!clean) return '#';
+      const url = new URL(`https://wa.me/${clean}`);
+      if (message) url.searchParams.set('text', String(message));
+      return url.toString();
+    }
+
+    function getLocalISODate(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function isSundayISO(iso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso ?? ''))) return false;
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d).getDay() === 0;
+    }
+
+    function parseSlotMinutes(slotStr) {
+      const m = String(slotStr).match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (!m) return -1;
+      let hr = Number(m[1]);
+      const min = Number(m[2]);
+      const p = m[3].toUpperCase();
+      if (p === 'PM' && hr !== 12) hr += 12;
+      if (p === 'AM' && hr === 12) hr = 0;
+      return hr * 60 + min;
+    }
+
+    function isSlotElapsedToday(iso, slotStr) {
+      if (iso !== getLocalISODate(0)) return false;
+      const now = new Date();
+      return parseSlotMinutes(slotStr) <= (now.getHours() * 60 + now.getMinutes());
+    }
+
+    function getBookedSlotSet(iso) {
+      const set = new Set();
+      state.bookings.forEach(b => {
+        if (b.status !== 'Cancelled' && b.status !== 'No-Show' && b.isoDate === iso) set.add(b.slot);
+      });
+      return set;
+    }
+
+    function getAvailableSlotsForISO(iso) {
+      const base = isSundayISO(iso) ? SUNDAY_SLOTS : MON_SAT_SLOTS;
+      const booked = getBookedSlotSet(iso);
+      return base.filter(s => !booked.has(s) && !isSlotElapsedToday(iso, s));
+    }
+
+    function getNextSundayOffset() {
+      const d = new Date();
+      return (7 - d.getDay()) % 7 || 7;
+    }
+
+    function getBotDayChoices() {
+      const todayIso = getLocalISODate(0);
+      const tomorrowIso = getLocalISODate(1);
+      const sunOffset = getNextSundayOffset();
+      const sunIso = getLocalISODate(sunOffset);
+      const choices = [`Today (${todayIso})`, `Tomorrow (${tomorrowIso})`];
+      if (new Date().getDay() !== 0 && tomorrowIso !== sunIso) {
+        choices.push(`This Sunday (${sunIso})`);
+      } else {
+        choices.push(`Next Sunday (${sunIso})`);
+      }
+      return choices;
+    }
+
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function scheduleBotTimer(fn, ms) {
+      const id = setTimeout(() => {
+        state.botTimers = state.botTimers.filter(t => t !== id);
+        fn();
+      }, ms);
+      state.botTimers.push(id);
+      return id;
+    }
+
+    function clearBotTimers() {
+      state.botTimers.forEach(id => clearTimeout(id));
+      state.botTimers = [];
+    }
+
+    function scheduleAutoTimer(runId, fn, ms) {
+      const id = setTimeout(() => {
+        state.autoTimers = state.autoTimers.filter(t => t !== id);
+        if (!state.autoRunning || runId !== state.autoRunId) return;
+        try {
+          fn();
+        } catch (err) {
+          console.error('Auto-run error:', err);
+          stopAutoRun();
+        }
+      }, ms);
+      state.autoTimers.push(id);
+      return id;
+    }
+
+    function clearAutoTimers() {
+      state.autoTimers.forEach(id => clearTimeout(id));
+      state.autoTimers = [];
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = '';
+      el.classList.remove('hidden');
+      requestAnimationFrame(() => { txt.textContent = msg; });
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // ==================== PIPELINE & BOOKINGS ====================
+    function addEvent(stage, source, title, detail, { skipRender = false } = {}) {
+      state.activeStage = stage;
+      state.events.unshift({ time: formatTimeNow(), stage, source, title, detail });
+      if (!skipRender) renderInspector();
+    }
+
+    function addBooking({ name, phone, treatment, mode, dateLabel, isoDate, slot }) {
+      const cleanPhone = normalizeIndianMobile(phone);
+      if (!cleanPhone) return null;
+      const conflict = state.bookings.some(b =>
+        b.status !== 'Cancelled' && b.status !== 'No-Show' && b.isoDate === isoDate && b.slot === slot
+      );
+      if (conflict) return null;
+
+      const ref = `DC-${state.nextSeq++}`;
+      const record = {
+        id: ref,
+        name,
+        phone: cleanPhone,
+        treatment,
+        mode,
+        dateLabel,
+        isoDate,
+        slot,
+        consultFee: 500,
+        status: 'Confirmed',
+        reminded: false
+      };
+      state.bookings.unshift(record);
+      addEvent(3, 'Calendar Lock', `Slot Locked (${ref})`, `${name} • ${treatment} (${mode}) on ${dateLabel} at ${slot}`, { skipRender: true });
+      addEvent(4, 'Auto-Reminders', `24h & 2h Reminders Queued (${ref})`, `WhatsApp reminders + post-visit Google Review prompt scheduled for +91 ${cleanPhone}.`, { skipRender: true });
+      renderInspector();
+      return record;
+    }
+
+    function renderInspector() {
+      // Stages
+      document.querySelectorAll('.stage-card').forEach(card => {
+        const s = Number(card.dataset.stage);
+        const isActive = s === state.activeStage;
+        const isDone = s < state.activeStage;
+        card.classList.toggle('border-emeraldClinical', isActive || isDone);
+        card.classList.toggle('bg-emerald-50/70', isActive);
+        card.classList.toggle('ring-1', isActive);
+        card.classList.toggle('ring-emeraldClinical/40', isActive);
+        if (isActive) card.setAttribute('aria-current', 'step');
+        else card.removeAttribute('aria-current');
+      });
+
+      // Bookings KPI & table
+      const active = state.bookings.filter(b => b.status !== 'Cancelled' && b.status !== 'No-Show');
+      const feeTotal = active.reduce((sum, b) => sum + b.consultFee, 0);
+      document.getElementById('bookingCountBadge').textContent = `${active.length} active`;
+      document.getElementById('consultValueBadge').textContent = `• ₹${feeTotal.toLocaleString('en-IN')} pipeline`;
+
+      const empty = document.getElementById('bookingsEmpty');
+      const wrap = document.getElementById('bookingsListWrap');
+      const tbody = document.getElementById('bookingsTbody');
+
+      if (state.bookings.length === 0) {
+        empty.classList.remove('hidden');
+        wrap.classList.add('hidden');
+      } else {
+        empty.classList.add('hidden');
+        wrap.classList.remove('hidden');
+        tbody.innerHTML = state.bookings.map(b => `
+          <tr class="hover:bg-ivory/70">
+            <td class="px-4 py-3">
+              <div class="font-semibold text-ink">${escapeHtml(b.name)}</div>
+              <div class="text-[11px] text-muted">${escapeHtml(b.id)} • +91 ${escapeHtml(b.phone)}</div>
+            </td>
+            <td class="px-4 py-3">
+              <div class="font-medium text-ink">${escapeHtml(b.treatment)}</div>
+              <div class="text-[11px] text-muted">${escapeHtml(b.mode)}</div>
+            </td>
+            <td class="px-4 py-3">
+              <div class="font-medium text-ink">${escapeHtml(b.dateLabel)}</div>
+              <div class="text-[11px] text-muted">${escapeHtml(b.slot)}</div>
+            </td>
+            <td class="px-4 py-3">
+              <select aria-label="Status for ${escapeHtml(b.name)}" data-status-id="${escapeHtml(b.id)}" class="booking-status-sel px-2 py-1 rounded-lg border border-sand bg-ivory text-xs font-medium text-ink">
+                <option value="Confirmed" ${b.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                <option value="Completed" ${b.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                <option value="Cancelled" ${b.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                <option value="No-Show" ${b.status === 'No-Show' ? 'selected' : ''}>No-Show</option>
+              </select>
+            </td>
+            <td class="px-4 py-3 text-right">
+              <button type="button" data-remind-id="${escapeHtml(b.id)}" ${b.reminded ? 'disabled aria-disabled="true"' : ''} class="remind-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium ${b.reminded ? 'bg-travertine text-muted cursor-not-allowed' : 'bg-ink text-ivory hover:bg-ink/90'}">
+                ${b.reminded ? 'Sent ✓' : 'Ping Now'}
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Event feed
+      const logEl = document.getElementById('eventLog');
+      document.getElementById('eventCountLabel').textContent = `${state.events.length} event${state.events.length === 1 ? '' : 's'}`;
+      if (state.events.length === 0) {
+        logEl.innerHTML = `<div class="p-4 rounded-2xl bg-ivory border border-sand text-muted text-center">Send a WhatsApp message on the left to watch real-time automation events appear here.</div>`;
+      } else {
+        logEl.innerHTML = state.events.map(ev => `
+          <div class="p-3 rounded-2xl bg-ivory border border-sand flex items-start justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emeraldClinical/10 text-emeraldClinical">${escapeHtml(ev.source)}</span>
+                <span class="font-semibold text-ink">${escapeHtml(ev.title)}</span>
+              </div>
+              <div class="text-muted">${escapeHtml(ev.detail)}</div>
+            </div>
+            <span class="text-[10px] text-muted shrink-0 font-mono">${escapeHtml(ev.time)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==================== WHATSAPP BOT ENGINE ====================
+    function resetDraft() {
+      state.bot.draft = { treatment: '', mode: '', dateLabel: '', isoDate: '', slot: '', name: '', phone: '' };
+    }
+
+    function appendBubble(sender, htmlBody) {
+      const box = document.getElementById('waChatMessages');
+      if (!box) return;
+      const isUser = sender === 'user';
+      const div = document.createElement('div');
+      div.className = `flex ${isUser ? 'justify-end' : 'justify-start'} animate-fade-up`;
+      div.innerHTML = `
+        <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-sm ${isUser ? 'bg-whatsappOut text-ink rounded-tr-sm' : 'bg-white text-ink rounded-tl-sm border border-sand/60'}">
+          <div class="leading-relaxed text-xs sm:text-[13px] whitespace-pre-line">${htmlBody}</div>
+          <div class="text-[10px] text-muted text-right mt-1">${escapeHtml(formatTimeNow())}${isUser ? ' ✓✓' : ''}</div>
+        </div>
+      `;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function showTyping(show) {
+      const box = document.getElementById('waChatMessages');
+      const status = document.getElementById('waBotStatus');
+      const existing = document.getElementById('waTypingBubble');
+      if (status) status.textContent = show ? 'typing…' : 'AI Concierge • Online 24/7';
+      if (show && !existing && box) {
+        const div = document.createElement('div');
+        div.id = 'waTypingBubble';
+        div.className = 'flex justify-start';
+        div.innerHTML = `
+          <div class="bg-white border border-sand/60 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted typing-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-muted typing-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-muted typing-dot"></span>
+          </div>
+        `;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      } else if (!show && existing) {
+        existing.remove();
+      }
+    }
+
+    function setQuickReplies(options) {
+      const bar = document.getElementById('waQuickReplies');
+      if (!bar) return;
+      bar.innerHTML = options.map(opt => `
+        <button type="button" data-quick="${escapeHtml(opt)}" class="wa-quick-btn shrink-0 px-3 py-1.5 rounded-full bg-white border border-whatsapp/40 text-whatsappDark text-xs font-medium hover:bg-whatsapp hover:text-white transition">
+          ${escapeHtml(opt)}
+        </button>
+      `).join('');
+    }
+
+    function botReply(htmlBody, quickOptions = [], delayMs = 350) {
+      if (delayMs <= 0) {
+        showTyping(false);
+        appendBubble('bot', htmlBody);
+        setQuickReplies(quickOptions);
+        return;
+      }
+      showTyping(true);
+      scheduleBotTimer(() => {
+        showTyping(false);
+        appendBubble('bot', htmlBody);
+        setQuickReplies(quickOptions);
+      }, delayMs);
+    }
+
+    function initChat() {
+      clearBotTimers();
+      showTyping(false);
+      document.getElementById('waChatMessages').innerHTML = '';
+      state.bot.step = 'idle';
+      resetDraft();
+      appendBubble('bot', `Namaste! Welcome to <strong>Dermacode – By Dr. Parth</strong> (Vesu, Surat).\n\nI'm the 24/7 WhatsApp AI Concierge. I can answer treatment &amp; ₹500 consultation questions or lock an appointment slot right now. How can I help?`);
+      setQuickReplies(['Book Consultation', 'Acne & Scars', 'Profhilo / Anti-Aging', 'Laser Hair Removal', 'Timings & Fee']);
+    }
+
+    function startBookingFlow(treatment, { presetMode = '', delayMs = 350 } = {}) {
+      resetDraft();
+      state.bot.draft.treatment = treatment;
+      addEvent(2, 'AI Qualify', 'Treatment Intent Captured', `Qualified lead for ${treatment}`);
+      if (presetMode) {
+        state.bot.draft.mode = presetMode;
+        state.bot.step = 'awaiting_day';
+        botReply(
+          `Got it — <strong>${escapeHtml(treatment)}</strong> (${escapeHtml(presetMode)}, ₹500 fee) with Dr. Parth Thakkar.\n\nWhich day works best?`,
+          getBotDayChoices(),
+          delayMs
+        );
+        return;
+      }
+      state.bot.step = 'awaiting_mode';
+      botReply(
+        `Got it — <strong>${escapeHtml(treatment)}</strong> with Dr. Parth Thakkar (MD Dermatologist). Consultation fee is <strong>₹500</strong>.\n\nWould you prefer an <strong>In-Clinic</strong> visit (Solaris Kode, Vesu) or a <strong>Video Consultation</strong>?`,
+        ['In-Clinic (Vesu)', 'Video Consultation'],
+        delayMs
+      );
+    }
+
+    function handleUserMessage(rawText, { fromAuto = false, delayMs = 350 } = {}) {
+      const text = String(rawText ?? '').trim();
+      if (!text) return;
+      if (!fromAuto && state.autoRunning) stopAutoRun();
+
+      appendBubble('user', escapeHtml(text));
+      const lower = text.toLowerCase();
+
+      if (/\b(reset|cancel|cancel\s*booking|start\s*over)\b/.test(lower)) {
+        state.activeStage = 1;
+        renderInspector();
+        initChat();
+        return;
+      }
+
+      if (/\b(book\s*another|new\s*booking|another\s*slot)\b/.test(lower)) {
+        state.bot.step = 'idle';
+        resetDraft();
+        botReply(
+          `Sure! Which treatment or concern would you like to book next with Dr. Parth?`,
+          ['Acne & Scars', 'Profhilo / Anti-Aging', 'Laser Hair Removal', 'HydraFacial', 'Hair Fall'],
+          delayMs
+        );
+        return;
+      }
+
+      if (state.bot.step === 'awaiting_mode') {
+        let mode = '';
+        if (/\b(video|online|tele|virtual)\b/.test(lower)) mode = 'Video Consultation';
+        else if (/\b(in[\s-]?clinic|clinic|vesu|visit|person|offline)\b/.test(lower)) mode = 'In-Clinic (Vesu, Surat)';
+        else {
+          botReply('Please choose <strong>In-Clinic (Vesu)</strong> or <strong>Video Consultation</strong> (or type "cancel").', ['In-Clinic (Vesu)', 'Video Consultation'], delayMs);
+          return;
+        }
+        state.bot.draft.mode = mode;
+        state.bot.step = 'awaiting_day';
+        botReply(`Noted: <strong>${escapeHtml(mode)}</strong>.\n\nWhich day works best for your appointment?`, getBotDayChoices(), delayMs);
+        return;
+      }
+
+      if (state.bot.step === 'awaiting_day') {
+        let iso = '';
+        let label = '';
+        if (lower.includes('today')) {
+          iso = getLocalISODate(0);
+          label = `Today (${iso})`;
+        } else if (lower.includes('tomorrow')) {
+          iso = getLocalISODate(1);
+          label = `Tomorrow (${iso})`;
+        } else if (lower.includes('sunday')) {
+          const offset = getNextSundayOffset();
+          iso = getLocalISODate(offset);
+          label = `${new Date().getDay() === 0 ? 'Next Sunday' : 'Sunday'} (${iso})`;
+        } else {
+          botReply('Please tap <strong>Today</strong>, <strong>Tomorrow</strong>, or <strong>Sunday</strong> below.', getBotDayChoices(), delayMs);
+          return;
+        }
+
+        const available = getAvailableSlotsForISO(iso);
+        if (available.length === 0) {
+          const others = getBotDayChoices().filter(c => !c.includes(iso));
+          botReply(`All slots for <strong>${escapeHtml(label)}</strong> are passed or booked. Please pick another day:`, others, delayMs);
+          return;
+        }
+
+        state.bot.draft.isoDate = iso;
+        state.bot.draft.dateLabel = label;
+        state.bot.step = 'awaiting_slot';
+
+        const isSun = isSundayISO(iso);
+        botReply(
+          `Checking Dr. Parth's ${isSun ? 'Sunday (11:00 AM – 5:00 PM)' : 'Mon–Sat (10:30 AM–3:00 PM & 5:30–9:00 PM)'} calendar for <strong>${escapeHtml(label)}</strong>.\n\nTap an open slot:`,
+          available.slice(0, 5),
+          delayMs
+        );
+        return;
+      }
+
+      if (state.bot.step === 'awaiting_slot') {
+        const available = getAvailableSlotsForISO(state.bot.draft.isoDate);
+        const matched = available.find(s => s.toLowerCase() === lower);
+        if (!matched) {
+          botReply(`That slot isn't open on <strong>${escapeHtml(state.bot.draft.dateLabel)}</strong>. Please choose an available slot below:`, available.slice(0, 5), delayMs);
+          return;
+        }
+        state.bot.draft.slot = matched;
+        state.bot.step = 'awaiting_name';
+        botReply(`Holding <strong>${escapeHtml(matched)}</strong> on ${escapeHtml(state.bot.draft.dateLabel)}.\n\nPlease share the patient's <strong>full name</strong>:`, ['Aarav Mehta', 'Priya Shah'], delayMs);
+        return;
+      }
+
+      if (state.bot.step === 'awaiting_name') {
+        if (text.length < 2 || !/[a-zA-Z]/.test(text)) {
+          botReply('Please enter a valid patient name (at least 2 letters).', ['Aarav Mehta', 'Priya Shah'], delayMs);
+          return;
+        }
+        state.bot.draft.name = text;
+        state.bot.step = 'awaiting_phone';
+        botReply(`Thanks, <strong>${escapeHtml(text)}</strong>! Lastly, enter your <strong>10-digit Indian WhatsApp number</strong> for confirmation &amp; reminders:`, ['9825011223'], delayMs);
+        return;
+      }
+
+      if (state.bot.step === 'awaiting_phone') {
+        const cleanPhone = normalizeIndianMobile(text);
+        if (!cleanPhone) {
+          botReply('Please enter a valid <strong>10-digit Indian mobile number</strong> starting with 6–9 (e.g., 9825011223 or +91 9825011223).', ['9825011223'], delayMs);
+          return;
+        }
+        const booking = addBooking({
+          name: state.bot.draft.name,
+          phone: cleanPhone,
+          treatment: state.bot.draft.treatment,
+          mode: state.bot.draft.mode,
+          dateLabel: state.bot.draft.dateLabel,
+          isoDate: state.bot.draft.isoDate,
+          slot: state.bot.draft.slot
+        });
+        if (!booking) {
+          const openNow = getAvailableSlotsForISO(state.bot.draft.isoDate);
+          state.bot.step = 'awaiting_slot';
+          botReply(`That slot was just taken! Please pick another open slot for <strong>${escapeHtml(state.bot.draft.dateLabel)}</strong>:`, openNow.slice(0, 5), delayMs);
+          return;
+        }
+
+        state.bot.step = 'idle';
+        resetDraft();
+
+        const waMsg = `Hello Dermacode - By Dr. Parth, I booked slot ${booking.id} for ${booking.treatment} (${booking.mode}) on ${booking.dateLabel} at ${booking.slot}. Patient: ${booking.name} (+91 ${booking.phone}).`;
+        const waHref = buildWaUrl(waMsg);
+
+        botReply(
+          `<strong>Appointment Confirmed (${escapeHtml(booking.id)})</strong>\n` +
+          `Patient: ${escapeHtml(booking.name)}\n` +
+          `Treatment: ${escapeHtml(booking.treatment)}\n` +
+          `When: ${escapeHtml(booking.dateLabel)} at ${escapeHtml(booking.slot)}\n` +
+          `Mode: ${escapeHtml(booking.mode)} (₹500)\n\n` +
+          `24h &amp; 2h WhatsApp reminders queued automatically.\n` +
+          `<a href="${escapeHtml(waHref)}" data-wa-message="${escapeHtml(waMsg)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-whatsapp text-white text-xs font-semibold no-underline">Send Slip to Real WhatsApp →</a>`,
+          ['Book Another Slot', 'Timings & Fee'],
+          delayMs
+        );
+        showToast(`Locked ${booking.id} (${booking.slot}) & queued reminders`);
+        return;
+      }
+
+      // Idle free-text routing
+      addEvent(1, 'Instant Capture', 'Incoming WhatsApp Message', `"${text}"`);
+
+      if (/\b(laser|lhr|hair\s*removal)\b/.test(lower)) {
+        startBookingFlow('Laser Hair Removal', { delayMs });
+      } else if (/\b(acne|pimples?|breakouts?|scars?|pigment\w*|melasma|rash|eczema|psoriasis|dermatitis|fungal|itch\w*|allergy)\b/.test(lower)) {
+        startBookingFlow('Clinical Dermatology (Acne / Pigmentation)', { delayMs });
+      } else if (/\b(profhilo|rejuran|sculptra|radiesse|botox|fillers?|anti[\s-]?aging|wrinkles?|fine\s*lines?)\b/.test(lower)) {
+        startBookingFlow('Anti-Aging & Biorejuvenation (Profhilo / Rejuran)', { delayMs });
+      } else if (/\b(hydra\s*facial|hydrafacial|hydra|facial|peels?|glow|diamond\s*peel)\b/.test(lower)) {
+        startBookingFlow('HydraFacial, Chemical & Diamond Peel', { delayMs });
+      } else if (/\b(hair|scalp|dandruff|alopecia|prp|gfc|thinning|hair\s*fall|hairfall)\b/.test(lower)) {
+        startBookingFlow('Hair Growth & Scalp Restoration', { delayMs });
+      } else if (/\b(ems|fat\s*loss|pelvic|emconti|contour\w*|incontinence)\b/.test(lower)) {
+        startBookingFlow('EMS Fat Loss / Pelvic Core Restoration', { delayMs });
+      } else if (/\b(doctor|dr\.?|parth|thakkar|dermacode|md|surgeon|35454|experience|reviews?|rating)\b/.test(lower)) {
+        addEvent(2, 'AI Qualify', 'Doctor Credentials Shared', 'Dr. Parth Thakkar (MD, Reg. G-35454, 10 yrs, 5.0★ / 777 reviews)');
+        botReply(
+          `<strong>Dr. Parth Thakkar</strong> — MD Dermatologist &amp; Dermatosurgeon\n` +
+          `• 10 Years Exp | Reg. No. G-35454 | 5.0 ★ (777 Google Reviews)\n` +
+          `• Memberships: IADVL, AAD (USA), ACS India, IMA\n` +
+          `• Fee: ₹500 (In-Clinic &amp; Video)\n\nWould you like to book a slot?`,
+          ['Book Consultation', 'Timings & Fee'],
+          delayMs
+        );
+      } else if (/\b(timing|timings|hours?|open|sunday|fees?|price|cost|charges?|rates?|location|address|vesu|surat|vip\s*road|solaris|shyam\s*temple|map|phone|contact|whatsapp|call)\b/.test(lower)) {
+        addEvent(2, 'AI Qualify', 'Clinic Info FAQ Resolved', 'Shared Vesu address, Mon–Sun timings, and ₹500 consult fee.');
+        botReply(
+          `<strong>Dermacode – By Dr. Parth</strong>\n` +
+          `• <strong>Fee:</strong> ₹500 (In-Clinic &amp; Video)\n` +
+          `• <strong>Mon – Sat:</strong> 10:30 AM – 3:00 PM &amp; 5:30 PM – 9:00 PM\n` +
+          `• <strong>Sunday:</strong> 11:00 AM – 5:00 PM\n` +
+          `• <strong>Address:</strong> 201, 2nd Floor, Solaris Kode, Beside Shyam Temple, VIP Road, Vesu, Surat 395007\n` +
+          `• <strong>Phone:</strong> ${escapeHtml(formatPhoneDisplay(state.clinicPhone))}\n\nReady to book a slot?`,
+          ['Book Consultation', 'Acne & Scars', 'Laser Hair Removal'],
+          delayMs
+        );
+      } else if (/\b(video|online|tele|virtual)\b/.test(lower)) {
+        startBookingFlow('Clinical Dermatology (Acne / Pigmentation)', { presetMode: 'Video Consultation', delayMs });
+      } else if (/\b(book|consult|consultation|appointment|slot|reschedule)\b/.test(lower)) {
+        botReply(
+          `Happy to book your appointment with Dr. Parth Thakkar (₹500 In-Clinic or Video). Which treatment are you looking for?`,
+          ['Acne & Scars', 'Profhilo / Anti-Aging', 'Laser Hair Removal', 'HydraFacial', 'Hair Fall'],
+          delayMs
+        );
+      } else {
+        botReply(
+          `Thanks for messaging <strong>Dermacode – By Dr. Parth</strong>! I can help with Acne/Pigmentation, HydraFacial &amp; Peels, Laser Hair Removal, Profhilo/Rejuran, or Hair Fall. Tap an option below:`,
+          ['Book Consultation', 'Acne & Scars', 'Profhilo / Anti-Aging', 'Timings & Fee'],
+          delayMs
+        );
+      }
+    }
+
+    // ==================== AUTO-RUN SCENARIOS ====================
+    function setAutoRunBtnUI(running) {
+      const btn = document.getElementById('autoRunBtn');
+      const slot = document.getElementById('autoRunIconSlot');
+      const label = document.getElementById('autoRunBtnLabel');
+      if (slot) slot.innerHTML = `<i data-lucide="${running ? 'square' : 'play'}" class="w-3.5 h-3.5"></i>`;
+      if (label) label.textContent = running ? 'Stop Auto-Run' : 'Auto-Run Bot';
+      if (btn) btn.setAttribute('aria-pressed', String(running));
+      refreshIcons();
+    }
+
+    function stopAutoRun() {
+      state.autoRunning = false;
+      state.autoRunId++;
+      clearAutoTimers();
+      showTyping(false);
+      document.getElementById('autoRunBanner')?.classList.add('hidden');
+      setAutoRunBtnUI(false);
+    }
+
+    function runScenario(type = 'profhilo') {
+      stopAutoRun();
+      state.autoRunning = true;
+      const runId = ++state.autoRunId;
+      document.getElementById('autoRunBanner')?.classList.remove('hidden');
+      setAutoRunBtnUI(true);
+      const bannerTxt = document.getElementById('autoRunStepText');
+
+      const tomorrowIso = getLocalISODate(1);
+      const sunIso = getLocalISODate(getNextSundayOffset());
+
+      const configs = {
+        acne: {
+          title: 'Acne In-Clinic Flow',
+          msg1: 'Hi, I have stubborn acne and dark marks.',
+          mode: 'In-Clinic (Vesu)',
+          day: `Tomorrow (${tomorrowIso})`,
+          targetIso: tomorrowIso,
+          name: 'Riya Patel',
+          phone: '9825012345'
+        },
+        profhilo: {
+          title: 'Profhilo Video Consult Flow',
+          msg1: 'Tell me about Profhilo anti-aging treatment.',
+          mode: 'Video Consultation',
+          day: `Tomorrow (${tomorrowIso})`,
+          targetIso: tomorrowIso,
+          name: 'Ananya Desai',
+          phone: '+91 98250 98765'
+        },
+        laser: {
+          title: 'Laser Sunday Slot Flow',
+          msg1: 'I want to book Laser Hair Removal.',
+          mode: 'In-Clinic (Vesu)',
+          day: `Sunday (${sunIso})`,
+          targetIso: sunIso,
+          name: 'Meera Joshi',
+          phone: '09898112233'
+        }
+      };
+
+      const cfg = configs[type] || configs.profhilo;
+      initChat();
+      bannerTxt.textContent = `Running ${cfg.title}: capturing patient enquiry…`;
+
+      scheduleAutoTimer(runId, () => {
+        handleUserMessage(cfg.msg1, { fromAuto: true });
+      }, 600);
+
+      scheduleAutoTimer(runId, () => {
+        bannerTxt.textContent = `Running ${cfg.title}: selecting ${cfg.mode}…`;
+        handleUserMessage(cfg.mode, { fromAuto: true });
+      }, 2100);
+
+      scheduleAutoTimer(runId, () => {
+        bannerTxt.textContent = `Running ${cfg.title}: checking real clinic hours for ${cfg.day}…`;
+        handleUserMessage(cfg.day, { fromAuto: true });
+      }, 3600);
+
+      scheduleAutoTimer(runId, () => {
+        const open = getAvailableSlotsForISO(cfg.targetIso);
+        const chosen = open[0];
+        if (!chosen) {
+          stopAutoRun();
+          showToast('No open slots left on that date — click Clear All to free slots');
+          return;
+        }
+        bannerTxt.textContent = `Running ${cfg.title}: locking open slot ${chosen}…`;
+        handleUserMessage(chosen, { fromAuto: true });
+      }, 5100);
+
+      scheduleAutoTimer(runId, () => {
+        handleUserMessage(cfg.name, { fromAuto: true });
+      }, 6600);
+
+      scheduleAutoTimer(runId, () => {
+        bannerTxt.textContent = `Running ${cfg.title}: validating mobile & queueing reminders…`;
+        handleUserMessage(cfg.phone, { fromAuto: true });
+      }, 8100);
+
+      scheduleAutoTimer(runId, () => {
+        stopAutoRun();
+      }, 9200);
+    }
+
+    // ==================== CLINIC SETUP MODAL ====================
+    function showSetupError(msg) {
+      const el = document.getElementById('setupError');
+      if (!el) return;
+      if (!msg) { el.textContent = ''; el.classList.add('hidden'); }
+      else { el.textContent = msg; el.classList.remove('hidden'); }
+    }
+
+    function openSetup(trigger) {
+      state.lastModalTrigger = trigger || document.activeElement;
+      showSetupError('');
+      document.getElementById('setupModal')?.classList.remove('hidden');
+      document.getElementById('setupPhoneInput')?.focus();
+    }
+
+    function closeSetup() {
+      document.getElementById('setupModal')?.classList.add('hidden');
+      state.lastModalTrigger?.focus?.();
+    }
+
+    function syncAllWaLinks() {
+      const display = formatPhoneDisplay(state.clinicPhone);
+      document.getElementById('livePhoneBadge').textContent = display;
+      document.getElementById('waDirectHeaderLink').href = `https://wa.me/${state.clinicPhone}`;
+      document.querySelectorAll('a[data-wa-message]').forEach(a => {
+        if (a.dataset.waMessage) a.href = buildWaUrl(a.dataset.waMessage);
+      });
+    }
+
+    // ==================== INIT & LISTENERS ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      initChat();
+      renderInspector();
+      syncAllWaLinks();
+      refreshIcons();
+
+      // Image error fallbacks
+      [['brandLogoImg', 'brandLogoInitials'], ['waLogoImg', 'waLogoInitials']].forEach(([imgId, initId]) => {
+        const img = document.getElementById(imgId);
+        const init = document.getElementById(initId);
+        img?.addEventListener('error', () => {
+          img.classList.add('hidden');
+          img.removeAttribute('src');
+          init?.classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('waInputForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('waTextInput');
+        if (!input.value.trim()) return;
+        handleUserMessage(input.value);
+        input.value = '';
+      });
+
+      document.getElementById('waQuickReplies').addEventListener('click', (e) => {
+        const btn = e.target.closest('.wa-quick-btn');
+        if (btn) handleUserMessage(btn.dataset.quick);
+      });
+
+      document.getElementById('resetChatBtn').addEventListener('click', () => {
+        if (state.autoRunning) stopAutoRun();
+        state.activeStage = 1;
+        renderInspector();
+        initChat();
+        showToast('Chat reset');
+      });
+
+      document.getElementById('autoRunBtn').addEventListener('click', () => {
+        if (state.autoRunning) stopAutoRun();
+        else runScenario('profhilo');
+      });
+      document.getElementById('stopAutoRunBtn').addEventListener('click', stopAutoRun);
+
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => runScenario(btn.dataset.scenario));
+      });
+
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        if (state.autoRunning) stopAutoRun();
+        state.bookings = [];
+        state.events = [];
+        state.activeStage = 1;
+        renderInspector();
+        initChat();
+        showToast('Cleared all locked slots & logs');
+      });
+
+      document.getElementById('bookingsTbody').addEventListener('change', (e) => {
+        const sel = e.target.closest('.booking-status-sel');
+        if (!sel) return;
+        const b = state.bookings.find(item => item.id === sel.dataset.statusId);
+        if (b) {
+          b.status = sel.value;
+          addEvent(4, 'Clinic Staff', `Status Updated (${b.id})`, `${b.name} marked ${b.status}`);
+          showToast(`${b.id} marked ${b.status}`);
+        }
+      });
+
+      document.getElementById('bookingsTbody').addEventListener('click', (e) => {
+        const btn = e.target.closest('.remind-btn');
+        if (!btn || btn.disabled) return;
+        const b = state.bookings.find(item => item.id === btn.dataset.remindId);
+        if (b && !b.reminded) {
+          b.reminded = true;
+          addEvent(4, 'Auto-Reminders', `Manual Reminder Sent (${b.id})`, `Dispatched WhatsApp ping to +91 ${b.phone} for ${b.slot}`);
+          showToast(`Reminder sent to ${b.name}`);
+        }
+      });
+
+      // Setup modal
+      const setupModal = document.getElementById('setupModal');
+      document.getElementById('openSetupBtn').addEventListener('click', (e) => openSetup(e.currentTarget));
+      document.getElementById('closeSetupBtn').addEventListener('click', closeSetup);
+      setupModal.addEventListener('click', (e) => { if (e.target === setupModal) closeSetup(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !setupModal.classList.contains('hidden')) {
+          e.preventDefault();
+          closeSetup();
+        }
+      });
+
+      document.getElementById('setupLogoFile').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+          e.target.value = '';
+          showSetupError('Please upload a PNG, JPG, or WebP image.');
+          return;
+        }
+        if (file.size > MAX_IMAGE_BYTES) {
+          e.target.value = '';
+          showSetupError('Image must be 2 MB or smaller.');
+          return;
+        }
+        showSetupError('');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          ['brandLogoImg', 'waLogoImg'].forEach(id => {
+            const img = document.getElementById(id);
+            img.src = ev.target.result;
+            img.classList.remove('hidden');
+          });
+          ['brandLogoInitials', 'waLogoInitials'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          showToast('Clinic logo updated');
+        };
+        reader.onerror = () => showSetupError('Could not read the selected image.');
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('saveSetupBtn').addEventListener('click', () => {
+        let raw = document.getElementById('setupPhoneInput').value.replace(/\D/g, '');
+        if (raw.startsWith('00')) raw = raw.slice(2);
+        if (raw.length === 11 && raw.startsWith('0')) raw = `91${raw.slice(1)}`;
+        else if (raw.length === 10) raw = `91${raw}`;
+        if (raw.length < 10 || raw.length > 15) {
+          showSetupError('Enter a valid 10-digit Indian mobile or 11–15 digit international number.');
+          return;
+        }
+        state.clinicPhone = raw;
+        document.getElementById('setupPhoneInput').value = raw;
+        syncAllWaLinks();
+        closeSetup();
+        showToast(`WhatsApp target set to ${formatPhoneDisplay(state.clinicPhone)}`);
+      });
+
+      document.getElementById('resetSetupBtn').addEventListener('click', () => {
+        state.clinicPhone = '917838994961';
+        document.getElementById('setupPhoneInput').value = '917838994961';
+        document.getElementById('setupLogoFile').value = '';
+        showSetupError('');
+        ['brandLogoImg', 'waLogoImg'].forEach(id => {
+          const img = document.getElementById(id);
+          img.classList.add('hidden');
+          img.removeAttribute('src');
+        });
+        ['brandLogoInitials', 'waLogoInitials'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+        syncAllWaLinks();
+        showToast('Setup reset to Dermacode defaults');
+      });
+    });
+
+  </script>
+</body>
+</html>
